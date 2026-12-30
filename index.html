@@ -18,13 +18,18 @@ body { display: flex; flex-direction: column; height: 100dvh; color: #222;
 #buttons { display: flex; gap: 12px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
 button { flex: 1; height: 50px; border: 1px solid #bbb; border-radius: 10px; background: #f3f3f3;
   color: #222; font: inherit; font-size: 17px; }
-#done { margin: auto; padding: 24px; text-align: center; line-height: 1.8; font-size: 18px;
+#intro, #done { margin: auto; padding: 24px; text-align: center; line-height: 1.8; font-size: 18px;
   -webkit-user-select: text; user-select: text; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<div id="view"><img id="image" alt=""></div>
+<div id="intro">
+<p>点击“开始”后，图片会自动逐张播放。</p>
+<p>请观察：除了正文和正文上的条纹以外，有没有看到奇怪的图案。</p>
+<p>看到之后，请点击“发现异常”。</p>
+</div>
+<div id="view" hidden><img id="image" alt=""></div>
 <div id="buttons"><button id="start" disabled>加载中…</button><button id="found" hidden>发现异常</button></div>
 <div id="done" hidden><p>结束，谢谢！</p><p id="result"></p><p>请截图保存本页</p></div>
 <script>
@@ -66,7 +71,8 @@ function finish(text) {
 }
 
 $("start").onclick = () => {
-  $("start").hidden = true;
+  $("intro").hidden = $("start").hidden = true;
+  $("view").hidden = false;
   $("found").hidden = false;
   play();
 };
