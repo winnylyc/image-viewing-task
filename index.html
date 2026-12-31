@@ -36,7 +36,7 @@ textarea { width: 100%; height: 96px; padding: 10px; border: 1px solid #bbb; bor
 <div id="intro" class="sheet center">
 <p>接下来请读一篇英文短文，是一位网友写的小时候的故事。</p>
 <p>像平时看帖子一样读就好，读完一页点“下一页”，不能往回翻。读完后有几道关于内容的小题。</p>
-<button id="start">开始阅读</button>
+<button id="start" disabled>加载中，请稍等…</button>
 </div>
 
 <div id="reader" hidden>
@@ -117,6 +117,8 @@ async function turn() {
 }
 
 $("start").onclick = () => { show("reader"); turn(); };
+$("start").textContent = "开始阅读";
+$("start").disabled = false;
 $("next").onclick = turn;
 $("feedback").onclick = () => { point = {time: elapsed()}; pointing(true); };
 $("cancel").onclick = () => { point = null; pointing(false); };
